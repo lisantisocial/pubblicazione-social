@@ -16,6 +16,12 @@
       "mazzo": "sostituzione-caldaie",
       "ig": "17917093707574692",
       "fb": "999646069722339"
+    },
+    "2026-11-30@lavaggio-impianti": {
+      "file": "lavaggio-impianti-stories.jpg",
+      "mazzo": "lavaggio-impianti",
+      "ig": "18093401906502131",
+      "fb": "1644780776512358"
     }
   },
   "datate": {},
@@ -27,6 +33,10 @@
         {
           "file": "lavaggio-impianti-stories.jpg",
           "data": "2026-11-26"
+        },
+        {
+          "file": "lavaggio-impianti-stories.jpg",
+          "data": "2026-11-30"
         }
       ]
     },
