@@ -5,7 +5,7 @@
     "giorni_story": [],
     "fascia_story": [
       7,
-      21
+      19
     ]
   },
   "rigenera-active": {
@@ -18,7 +18,7 @@
     ],
     "fascia_story": [
       7,
-      21
+      19
     ],
     "mazzi_story": {
       "bagno-di-gong": {
@@ -27,7 +27,7 @@
         ],
         "fascia": [
           7,
-          21
+          19
         ],
         "dal": "2026-11-17",
         "al": "2026-12-04"
@@ -44,7 +44,7 @@
     ],
     "fascia_story": [
       11,
-      21
+      20
     ],
     "mazzi_story": {
       "01-carosello": {
@@ -54,7 +54,7 @@
         ],
         "fascia": [
           11,
-          21
+          20
         ]
       }
     }
@@ -71,7 +71,7 @@
     ],
     "fascia_story": [
       7,
-      21
+      19
     ],
     "stories_al_giorno": 2,
     "mazzi_story": {
@@ -81,7 +81,7 @@
         ],
         "fascia": [
           7,
-          21
+          19
         ],
         "dal": "2026-11-14",
         "al": "2026-12-22"
@@ -94,7 +94,7 @@
     "giorni_story": [],
     "fascia_story": [
       7,
-      21
+      19
     ]
   },
   "vyva-clinic": {
@@ -103,7 +103,7 @@
     "giorni_story": [],
     "fascia_story": [
       7,
-      21
+      19
     ]
   },
   "studio-dinamo": {
@@ -112,14 +112,14 @@
     "giorni_story": [],
     "fascia_story": [
       7,
-      21
+      19
     ]
   },
   "icm-bienno": {
     "giorni_story": [],
     "fascia_story": [
       7,
-      21
+      19
     ],
     "page_id": "189854900887073",
     "ig_user_id": "17841458920780573",
@@ -131,7 +131,7 @@
         ],
         "fascia": [
           7,
-          21
+          19
         ]
       },
       "sostituzione-caldaie": {
@@ -141,7 +141,7 @@
         ],
         "fascia": [
           7,
-          21
+          19
         ]
       }
     }
