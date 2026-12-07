@@ -25,7 +25,8 @@ class Dovuti:
     mazzo_scorta: str | None = None
     # quale delle stories del giorno (0 = la prima), quando ne escono più di una
     turno_scorta: int = 0
-    scaduti: list[Path] = field(default_factory=list)
+    # contenuti che hanno mancato la loro fascia: escono alla prima fascia utile dei giorni dopo
+    in_ritardo: list[Path] = field(default_factory=list)
     non_validi: list[tuple[Path, str]] = field(default_factory=list)
 
 
@@ -61,8 +62,10 @@ def cosa_e_dovuto(cliente: Cliente, radice_outbox: Path, ora: datetime) -> Dovut
             stato = stato_fascia(ora, c.data, c.fascia)
             if stato == "ora":
                 dovuti.post.append(c)
-            elif stato == "scaduta":
-                dovuti.scaduti.append(cartella)
+            elif stato == "scaduta" and stato_fascia(ora, oggi, c.fascia) == "ora":
+                # ha mancato la sua fascia (timer fermo): esce adesso, nella stessa fascia di oggi
+                dovuti.post.append(c)
+                dovuti.in_ritardo.append(cartella)
 
     ce_datata_oggi = False
     cartella_datate = radice / "stories-datate"
@@ -78,10 +81,19 @@ def cosa_e_dovuto(cliente: Cliente, radice_outbox: Path, ora: datetime) -> Dovut
             if s.data == oggi:
                 ce_datata_oggi = True
             stato = stato_fascia(ora, s.data, s.fascia)
-            if stato == "ora" and dovuti.story_datata is None:
+            if stato == "ora":
+                ritardo = None
+            elif stato == "scaduta" and stato_fascia(ora, oggi, s.fascia) == "ora":
+                ritardo = f  # ha mancato la sua fascia: esce alla prima fascia utile
+            else:
+                continue
+            # una story datata per giro; quella di oggi ha la precedenza su una in ritardo
+            if dovuti.story_datata is None or (ritardo is None and dovuti.story_datata.file in dovuti.in_ritardo):
+                if dovuti.story_datata is not None:
+                    dovuti.in_ritardo.remove(dovuti.story_datata.file)
                 dovuti.story_datata = s
-            elif stato == "scaduta":
-                dovuti.scaduti.append(f)
+                if ritardo is not None:
+                    dovuti.in_ritardo.append(ritardo)
 
     # prima i mazzi con regole proprie (una story, in aggiunta alla scorta generale), poi la
     # scorta generale (stories_al_giorno); una story datata prende il posto di una di quelle del giorno

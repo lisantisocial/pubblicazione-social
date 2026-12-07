@@ -57,13 +57,17 @@ def test_ora_legale():
 def test_contenuto_futuro_non_dovuto_ne_scaduto(tmp_path):
     _post(tmp_path, "2026-11-25_16-19_a")
     d = cosa_e_dovuto(CLIENTE, tmp_path, ora("2026-11-18T16:30"))
-    assert d.post == [] and d.scaduti == []
+    assert d.post == [] and d.in_ritardo == []
 
 
-def test_contenuto_scaduto_va_in_scaduti(tmp_path):
+def test_contenuto_in_ritardo_esce_alla_prima_fascia_utile(tmp_path):
     c = _post(tmp_path, "2026-11-17_16-19_a")
-    d = cosa_e_dovuto(CLIENTE, tmp_path, ora("2026-11-18T16:30"))
-    assert d.post == [] and d.scaduti == [c]
+    d = cosa_e_dovuto(CLIENTE, tmp_path, ora("2026-11-17T20:00"))  # stessa sera, fascia chiusa
+    assert d.post == [] and d.in_ritardo == []
+    d = cosa_e_dovuto(CLIENTE, tmp_path, ora("2026-11-18T10:00"))  # giorno dopo, prima della fascia
+    assert d.post == []
+    d = cosa_e_dovuto(CLIENTE, tmp_path, ora("2026-11-18T16:30"))  # giorno dopo, nella fascia
+    assert [x.cartella for x in d.post] == [c] and d.in_ritardo == [c]
 
 
 def test_contenuto_non_valido_non_fa_fallire_gli_altri(tmp_path):
@@ -103,10 +107,17 @@ def test_story_datata_ha_precedenza_su_scorta(tmp_path):
     assert d.story_datata.file == f and d.story_da_scorta is False
 
 
-def test_story_datata_scaduta_va_in_scaduti(tmp_path):
+def test_story_datata_in_ritardo_esce_alla_prima_fascia_utile(tmp_path):
     f = _story_datata(tmp_path, "2026-11-16_10-15_evento.jpg")
     d = cosa_e_dovuto(CLIENTE, tmp_path, ora("2026-11-18T11:00"))
-    assert d.story_datata is None and f in d.scaduti
+    assert d.story_datata.file == f and f in d.in_ritardo
+
+
+def test_story_datata_di_oggi_prima_di_quella_in_ritardo(tmp_path):
+    vecchia = _story_datata(tmp_path, "2026-11-16_10-15_evento.jpg")
+    oggi = _story_datata(tmp_path, "2026-11-18_10-15_oggi.jpg")
+    d = cosa_e_dovuto(CLIENTE, tmp_path, ora("2026-11-18T11:00"))
+    assert d.story_datata.file == oggi and d.in_ritardo == []
 
 
 CON_MAZZO = Cliente("brasera", "1", "2", [2, 3, 4], (17, 21), {"01-carosello": ([5, 6], (11, 19))})

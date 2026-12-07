@@ -140,12 +140,9 @@ def main(argv: list[str] | None = None, client=None) -> int:
         errori.append(f"Contenuto non valido, non esce: {motivo}")
         if not a.dry_run:
             (p.parent / (p.name + ".avvisato") if p.is_file() else p / ".avvisato").write_text("avvisato", encoding="utf-8")
-    for p in dovuti.scaduti:
-        errori.append(f"Fascia oraria passata, non è uscito: {p.name}. Scegli una nuova data.")
-        if not a.dry_run:
-            dest = radice / "scaduti" / cliente.slug
-            dest.mkdir(parents=True, exist_ok=True)
-            shutil.move(str(p), str(dest / p.name))
+    # niente più scaduti: ciò che ha mancato la fascia esce alla prima fascia utile
+    for p in dovuti.in_ritardo:
+        print(f"In ritardo (fascia mancata), esce adesso: {p.name}")
 
     if a.dry_run:
         for c in dovuti.post:

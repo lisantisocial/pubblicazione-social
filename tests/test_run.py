@@ -109,12 +109,13 @@ def test_dry_run_non_chiama_meta_e_non_sposta(radice):
     assert f.calls == [] and c.exists()
 
 
-def test_scaduto_non_pubblica_e_restituisce_1(radice):
+def test_in_ritardo_esce_alla_prima_fascia_utile_e_mai_in_scaduti(radice):
     c = post(radice, "2026-11-17_16-19_a")
     f = Finto()
-    assert esegui(radice, "2026-11-18T16:30", f) == 1
-    assert f.calls == [] and (radice / "scaduti" / "rigenera-lab" / c.name).exists()
-    assert esegui(radice, "2026-11-18T17:00", f) == 0  # avvisato una volta sola
+    assert esegui(radice, "2026-11-17T21:00", f) == 0  # fascia chiusa: resta in coda
+    assert f.calls == [] and c.exists() and not (radice / "scaduti").exists()
+    assert esegui(radice, "2026-11-18T16:30", f) == 0  # giorno dopo, nella fascia: esce
+    assert f.nomi() == ["ig_post", "fb_post"] and (radice / "published" / "rigenera-lab" / c.name).exists()
 
 
 def test_errore_ig_non_sposta_e_al_giro_dopo_non_ripubblica_fb(radice):
