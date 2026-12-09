@@ -126,8 +126,8 @@ def main(argv: list[str] | None = None, client=None) -> int:
         if a.prova_ia:
             foto = next(iter(sorted(outbox.glob("post/*/1.jpg"))), None)
             if foto is None:
-                print(f"{cliente.slug}: nessuna immagine in coda per la prova")
-                return 1
+                print(f"{cliente.slug}: nessuna immagine in coda per la prova, saltato")
+                return 0
             try:
                 cid = client.prova_etichetta_ia(_url(radice, foto))
             except MetaError as e:
