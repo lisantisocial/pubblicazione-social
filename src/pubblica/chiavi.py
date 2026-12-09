@@ -32,6 +32,9 @@ CLIENTI = {
     "arcamed": ["arcamed", "arca med"],
     "vyva-clinic": ["vyva"],
     "studio-dinamo": ["dinamo"],
+    "icm-bienno": ["icm srl", "icm di pedretti", "icm pedretti", "i c m"],
+    "lisa-rizzieri": ["lisa rizzieri"],
+    "paola-morosini": ["paola morosini"],
 }
 
 
@@ -62,7 +65,7 @@ def aggiorna_config(config: dict, abbinate: dict[str, dict]) -> dict:
     """Aggiunge o aggiorna gli id; giorni e fascia delle stories esistenti restano com'erano."""
     nuovo = dict(config)
     for slug, p in abbinate.items():
-        voce = dict(nuovo.get(slug, {"giorni_story": [], "fascia_story": [10, 15]}))
+        voce = dict(nuovo.get(slug, {"giorni_story": [], "fascia_story": [7, 19]}))
         voce["page_id"] = p["id"]
         ig = p.get("instagram_business_account") or {}
         voce["ig_user_id"] = ig.get("id", "")
