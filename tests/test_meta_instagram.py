@@ -155,3 +155,42 @@ def test_senza_collaboratori_non_invia_il_campo():
     responses.add(responses.POST, f"https://graph.facebook.com/v23.0/{IG}/media_publish", json={"id": "m1"})
     client().ig_post(["https://x/1.jpg"], "T")
     assert "collaborators" not in corpo(responses.calls[0])
+
+
+@responses.activate
+def test_etichetta_ia_su_post_singolo():
+    responses.add(responses.POST, f"https://graph.facebook.com/v23.0/{IG}/media", json={"id": "c1"})
+    stato_ok(responses, "c1")
+    responses.add(responses.POST, f"https://graph.facebook.com/v23.0/{IG}/media_publish", json={"id": "m1"})
+    client().ig_post(["https://x/1.jpg"], "T", ia=True)
+    assert corpo(responses.calls[0])["is_ai_generated"] == "true"
+
+
+@responses.activate
+def test_senza_etichetta_ia_il_parametro_non_va():
+    responses.add(responses.POST, f"https://graph.facebook.com/v23.0/{IG}/media", json={"id": "c1"})
+    stato_ok(responses, "c1")
+    responses.add(responses.POST, f"https://graph.facebook.com/v23.0/{IG}/media_publish", json={"id": "m1"})
+    client().ig_post(["https://x/1.jpg"], "T")
+    assert "is_ai_generated" not in corpo(responses.calls[0])
+
+
+@responses.activate
+def test_etichetta_ia_carosello_solo_sul_contenitore_principale():
+    for cid in ("c1", "c2", "c3"):
+        responses.add(responses.POST, f"https://graph.facebook.com/v23.0/{IG}/media", json={"id": cid})
+        stato_ok(responses, cid)
+    responses.add(responses.POST, f"https://graph.facebook.com/v23.0/{IG}/media_publish", json={"id": "m2"})
+    client().ig_post(["https://x/1.jpg", "https://x/2.jpg"], "T", ia=True)
+    creati = [corpo(c) for c in responses.calls if c.request.method == "POST" and c.request.url.endswith("/media")]
+    assert "is_ai_generated" not in creati[0] and "is_ai_generated" not in creati[1]
+    assert creati[2]["is_ai_generated"] == "true"
+
+
+@responses.activate
+def test_etichetta_ia_su_reel():
+    responses.add(responses.POST, f"https://graph.facebook.com/v23.0/{IG}/media", json={"id": "r1"})
+    stato_ok(responses, "r1")
+    responses.add(responses.POST, f"https://graph.facebook.com/v23.0/{IG}/media_publish", json={"id": "m3"})
+    client().ig_reel("https://x/v.mp4", None, "T", ia=True)
+    assert corpo(responses.calls[0])["is_ai_generated"] == "true"

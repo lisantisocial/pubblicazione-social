@@ -117,21 +117,34 @@ class MetaClient:
             dati["collaborators"] = json.dumps(list(collaboratori))
         return dati
 
-    def ig_post(self, urls: list[str], didascalia: str, collaboratori: list[str] | None = None) -> str:
+    @staticmethod
+    def _con_ia(dati: dict, ia: bool) -> dict:
+        """Etichetta "Info sull'IA" di Instagram (is_ai_generated): solo sul contenitore principale,
+        mai sulle slide di un carosello (Meta darebbe errore)."""
+        if ia:
+            dati["is_ai_generated"] = "true"
+        return dati
+
+    def ig_post(self, urls: list[str], didascalia: str, collaboratori: list[str] | None = None,
+                ia: bool = False) -> str:
         if len(urls) == 1:
-            c = self._ig_crea(self._con_collaboratori({"image_url": urls[0], "caption": didascalia}, collaboratori))
+            dati = {"image_url": urls[0], "caption": didascalia}
         else:
             figli = [self._ig_crea({"image_url": u, "is_carousel_item": "true"}) for u in urls]
-            c = self._ig_crea(self._con_collaboratori(
-                {"media_type": "CAROUSEL", "children": ",".join(figli), "caption": didascalia}, collaboratori))
-        return self._ig_pubblica(c)
+            dati = {"media_type": "CAROUSEL", "children": ",".join(figli), "caption": didascalia}
+        return self._ig_pubblica(self._ig_crea(self._con_ia(self._con_collaboratori(dati, collaboratori), ia)))
 
     def ig_reel(self, video_url: str, cover_url: str | None, didascalia: str,
-                collaboratori: list[str] | None = None) -> str:
+                collaboratori: list[str] | None = None, ia: bool = False) -> str:
         dati = {"media_type": "REELS", "video_url": video_url, "caption": didascalia, "share_to_feed": "true"}
         if cover_url:
             dati["cover_url"] = cover_url
-        return self._ig_pubblica(self._ig_crea(self._con_collaboratori(dati, collaboratori)))
+        return self._ig_pubblica(self._ig_crea(self._con_ia(self._con_collaboratori(dati, collaboratori), ia)))
+
+    def prova_etichetta_ia(self, image_url: str) -> str:
+        """Crea un contenitore di prova con l'etichetta IA SENZA pubblicarlo (scade da solo in 24 ore).
+        Serve a controllare che Meta accetti il parametro."""
+        return self._post(f"{self.ig_user_id}/media", {"image_url": image_url, "is_ai_generated": "true"})["id"]
 
     def ig_story(self, url: str, video: bool) -> str:
         dati = {"media_type": "STORIES", ("video_url" if video else "image_url"): url}

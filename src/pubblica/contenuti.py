@@ -28,6 +28,7 @@ class Contenuto:
     cover: Path | None
     testo: str
     collaboratori: list[str] = field(default_factory=list)
+    ia: bool = False  # c'è ia.txt: su Instagram esce con l'etichetta "Info sull'IA"
 
 
 @dataclass
@@ -68,7 +69,7 @@ def leggi_contenuto(cartella: Path) -> Contenuto:
 
     immagini, video, cover = [], [], None
     for f in sorted(cartella.iterdir()):
-        if f.name in ("testo.txt", "collaboratori.txt", ".stato.json", ".avvisato"):
+        if f.name in ("testo.txt", "collaboratori.txt", "ia.txt", ".stato.json", ".avvisato"):
             continue
         if f.name == "cover.jpg":
             cover = f
@@ -99,6 +100,7 @@ def leggi_contenuto(cartella: Path) -> Contenuto:
         cover=cover if video else None,
         testo=testo,
         collaboratori=collaboratori,
+        ia=(cartella / "ia.txt").exists(),
     )
 
 

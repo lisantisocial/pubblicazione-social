@@ -128,3 +128,13 @@ def test_al_massimo_tre_collaboratori(tmp_path):
     (c / "collaboratori.txt").write_bytes("a\nb\nc\nd".encode("utf-8"))
     with pytest.raises(ContenutoNonValido, match="al massimo 3"):
         leggi_contenuto(c)
+
+
+def test_ia_txt_attiva_etichetta(tmp_path):
+    c = _cartella(tmp_path)
+    (c / "ia.txt").write_bytes(b"")
+    assert leggi_contenuto(c).ia is True
+
+
+def test_senza_ia_txt_niente_etichetta(tmp_path):
+    assert leggi_contenuto(_cartella(tmp_path)).ia is False

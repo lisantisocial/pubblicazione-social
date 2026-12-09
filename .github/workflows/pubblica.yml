@@ -12,6 +12,7 @@ on:
         options:
           - prova-a-vuoto
           - verifica-meta
+          - prova-etichetta-ia
           - pubblica
 
 permissions:
@@ -51,6 +52,14 @@ jobs:
         run: |
           esito=0
           for c in $CLIENTI; do python -m pubblica.run --cliente "$c" --verifica || esito=1; done
+          exit $esito
+
+      # Crea (senza pubblicare) un contenitore Instagram con l'etichetta IA, per vedere se Meta la accetta
+      - name: Prova l'etichetta IA
+        if: ${{ env.AZIONE == 'prova-etichetta-ia' }}
+        run: |
+          esito=0
+          for c in $CLIENTI; do python -m pubblica.run --cliente "$c" --prova-ia || esito=1; done
           exit $esito
 
       # 1. Le grafiche che non sono JPEG diventano JPEG e vengono salvate online

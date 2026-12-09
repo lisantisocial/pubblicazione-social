@@ -63,6 +63,8 @@ def _pubblica_contenuto(client, radice: Path, c: Contenuto, errori: list[str]) -
     stato = _leggi_json(file_stato, {})
     urls = [_url(radice, m) for m in c.media]
     extra = {"collaboratori": c.collaboratori} if c.collaboratori else {}  # solo Instagram
+    if c.ia:
+        extra["ia"] = True  # etichetta "Info sull'IA", solo Instagram
     if c.video:
         cover = _url(radice, c.cover) if c.cover else None
         ig = lambda: client.ig_reel(urls[0], cover, c.testo, **extra)
@@ -104,6 +106,8 @@ def main(argv: list[str] | None = None, client=None) -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--solo-converti", action="store_true")
     ap.add_argument("--verifica", action="store_true", help="solo lettura: controlla il collegamento a Meta")
+    ap.add_argument("--prova-ia", action="store_true",
+                    help="crea un contenitore Instagram di prova con l'etichetta IA, senza pubblicarlo")
     ap.add_argument("--now")
     a = ap.parse_args(argv)
 
@@ -112,13 +116,25 @@ def main(argv: list[str] | None = None, client=None) -> int:
     outbox = radice / "outbox" / cliente.slug
     ora = datetime.fromisoformat(a.now).replace(tzinfo=ROMA) if a.now else datetime.now(ROMA)
 
-    if a.verifica:
+    if a.verifica or a.prova_ia:
         if client is None:
             token = token_per(cliente.slug)
             if not token or not cliente.ig_user_id:
                 print(f"ERRORE ({cliente.slug}): manca la chiave di Meta in META_PAGE_TOKENS o l'id Instagram")
                 return 1
             client = MetaClient(token, cliente.page_id, cliente.ig_user_id)
+        if a.prova_ia:
+            foto = next(iter(sorted(outbox.glob("post/*/1.jpg"))), None)
+            if foto is None:
+                print(f"{cliente.slug}: nessuna immagine in coda per la prova")
+                return 1
+            try:
+                cid = client.prova_etichetta_ia(_url(radice, foto))
+            except MetaError as e:
+                print(f"ERRORE ({cliente.slug}): Meta non accetta l'etichetta IA: {e.messaggio}")
+                return 1
+            print(f"{cliente.slug}: etichetta IA accettata (contenitore di prova {cid}, non pubblicato)")
+            return 0
         try:
             r = client.verifica()
         except MetaError as e:
@@ -146,7 +162,7 @@ def main(argv: list[str] | None = None, client=None) -> int:
 
     if a.dry_run:
         for c in dovuti.post:
-            print(f"[prova a vuoto] uscirebbe ora: {c.cartella.name} ({'reel' if c.video else str(len(c.media)) + ' immagini'})")
+            print(f"[prova a vuoto] uscirebbe ora: {c.cartella.name} ({'reel' if c.video else str(len(c.media)) + ' immagini'}){', con etichetta IA' if c.ia else ''})")
         if dovuti.story_datata:
             print(f"[prova a vuoto] uscirebbe ora la story datata: {dovuti.story_datata.file.name}")
         if dovuti.story_da_scorta:
