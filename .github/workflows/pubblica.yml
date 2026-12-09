@@ -34,7 +34,11 @@ jobs:
       # Vecchia chiave di Rigenera Lab, usata solo se manca in META_PAGE_TOKENS
       META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
     steps:
+      # Sempre l'ultima versione di main: un giro rimasto in coda non deve ripartire dalla versione
+      # di quando è stato avviato (il 9/12 un reel di Paola è uscito due volte su Instagram così)
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
