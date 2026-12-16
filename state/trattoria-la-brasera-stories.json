@@ -1,7 +1,6 @@
 {
   "registro": {
     "mazzo": [
-      "post-primi-2.jpg",
       "DSC09900.jpg",
       "DSC09532.jpg",
       "DSC09521.jpg",
@@ -84,7 +83,7 @@
       "20231108_210050.jpg",
       "IMG20241113192645.jpg"
     ],
-    "ultima": "DSC09041.jpg",
+    "ultima": "post-primi-2.jpg",
     "uscite": [
       {
         "file": "DSC09939.jpg",
@@ -133,6 +132,10 @@
       {
         "file": "DSC09041.jpg",
         "data": "2026-12-11"
+      },
+      {
+        "file": "post-primi-2.jpg",
+        "data": "2026-12-16"
       }
     ]
   },
@@ -262,6 +265,11 @@
       "mazzo": "01-carosello",
       "ig": "17903265687395988",
       "fb": "2553280991867723"
+    },
+    "2026-12-16": {
+      "file": "post-primi-2.jpg",
+      "ig": "18030771053873633",
+      "fb": "1157454403562419"
     }
   },
   "datate": {},
