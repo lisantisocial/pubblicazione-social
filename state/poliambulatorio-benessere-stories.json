@@ -370,16 +370,21 @@
       "file": "e-14.mp4",
       "ig": "18138682453874624",
       "fb": "1180768087782246"
+    },
+    "2026-12-17@01-gift-card": {
+      "file": "chatgpt-image-21-set-2026-16-30-47.jpg",
+      "mazzo": "01-gift-card",
+      "ig": "18323413180304417",
+      "fb": "1735070898178140"
     }
   },
   "datate": {},
   "registri": {
     "01-gift-card": {
       "mazzo": [
-        "chatgpt-image-21-set-2026-16-30-47.jpg",
         "chatgpt-image-21-set-2026-16-17-08.jpg"
       ],
-      "ultima": "chatgpt-image-21-set-2026-10-43-48.jpg",
+      "ultima": "chatgpt-image-21-set-2026-16-30-47.jpg",
       "uscite": [
         {
           "file": "chatgpt-image-21-set-2026-10-43-48.jpg",
@@ -396,6 +401,10 @@
         {
           "file": "chatgpt-image-21-set-2026-10-43-48.jpg",
           "data": "2026-12-10"
+        },
+        {
+          "file": "chatgpt-image-21-set-2026-16-30-47.jpg",
+          "data": "2026-12-17"
         }
       ]
     }
