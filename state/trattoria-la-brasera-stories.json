@@ -286,20 +286,25 @@
       "file": "DSC09532.jpg",
       "ig": "18123864085770619",
       "fb": "1630227229133089"
+    },
+    "2026-12-19@01-carosello": {
+      "file": "PXL_20250509_183431036.PORTRAIT.jpg",
+      "mazzo": "01-carosello",
+      "ig": "17962930662297245",
+      "fb": "1411283267570671"
     }
   },
   "datate": {},
   "registri": {
     "01-carosello": {
       "mazzo": [
-        "PXL_20250509_183431036.PORTRAIT.jpg",
         "PXL_20250509_183436092.PORTRAIT.jpg",
         "PXL_20250509_183026784.PORTRAIT.jpg",
         "PXL_20250509_183015715.jpg",
         "48.jpg",
         "PXL_20250509_183107126.jpg"
       ],
-      "ultima": "PXL_20250509_183114441.jpg",
+      "ultima": "PXL_20250509_183431036.PORTRAIT.jpg",
       "uscite": [
         {
           "file": "70.jpg",
@@ -344,6 +349,10 @@
         {
           "file": "PXL_20250509_183114441.jpg",
           "data": "2026-12-13"
+        },
+        {
+          "file": "PXL_20250509_183431036.PORTRAIT.jpg",
+          "data": "2026-12-19"
         }
       ]
     }
