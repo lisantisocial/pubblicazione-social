@@ -125,6 +125,7 @@
     "ig_user_id": "17841458920780573",
     "mazzi_story": {
       "lavaggio-impianti": {
+        "dal": "2026-12-26",
         "giorni": [
           0,
           3
@@ -135,6 +136,7 @@
         ]
       },
       "sostituzione-caldaie": {
+        "dal": "2026-12-26",
         "giorni": [
           1,
           4
